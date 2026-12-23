@@ -214,7 +214,7 @@ For $p=0.20$, 0.35 and 0.50 with $\mu=0.005$, no run died out in the independent
 \end{figure}
 
 \subsection{Square area death experiment}\label{sec:square}
-To check whether the effect is special to the Gaussian filter, a second clustered death method was tried. A $60\times60$ grid, 35\% starting density, $\mu=0.005$ and a 3000-step limit were used. Each model was run 40 times. Models with the same run number used the same starting grid. New random starting values were used in this extra experiment, so the Gaussian median (820) is different from the 841 steps in the first sweep.
+To check whether the effect is special to the Gaussian filter, a second clustered death method was tried. A $60\times60$ grid, 35\% starting density, $\mu=0.005$ and a 3000-step limit were used. Each model was run 40 times. Models with the same run number used the same starting grid. New random starting values were used in this extra experiment, so the Gaussian median (799) is different from the 841 steps in the first sweep.
 
 In the square model, random starting positions are chosen in each step. The $4\times4$ area starting at each position is marked for death. Areas can overlap and can continue from one edge of the grid to the other side. The chance of choosing an area is set so that each cell is marked with a probability of 0.5\%.
 
@@ -225,9 +225,9 @@ In the square model, random starting positions are chosen in each step. The $4\t
 \toprule
 Model & Died out & Median step & Death rate\\
 \midrule
-Independent & 0/40 & $>3000$ & 0.502\%\\
-Gaussian & 40/40 & 820 & 0.506\%\\
-Square area & 40/40 & 740 & 0.490\%\\
+Independent & 0/40 & $>3000$ & 0.498\%\\
+Gaussian & 40/40 & 799 & 0.506\%\\
+Square area & 40/40 & 857 & 0.509\%\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -239,7 +239,7 @@ Square area & 40/40 & 740 & 0.490\%\\
 
 All runs died out in the square and Gaussian models, while no run died out in the independent model. This supports the idea that, in the condition studied, the effect is not only due to the Gaussian filter. It does not show that the square model is stronger in every condition. Different square sizes and a fluctuation control made for the square model have not been tested yet (Figure~\ref{fig:square}).
 
-The code and data of the extra experiment are in \path{analysis/square_experiment.py} and \path{results/square_runs.csv} inside \path{Notebook07_ek.zip}.
+The code and data of the extra experiment are in \path{analysis/square_experiment.py} and \path{results/square_runs.csv} in the GitHub repository.
 
 \subsection{Long-term behavior (E)}
 Table~\ref{tab:long} shows the state of the Experiment A runs after 3000 steps. With death, almost all runs that survived in the independent and control models are still. In the clustered model, however, 18 of 40 runs died out even for $\mu=0.001$, and all died out for $\mu\ge0.003$. With no death ($\mu=0$), 39 runs are periodic, and in 1 run no repeat was found within 3000 steps.
@@ -300,17 +300,17 @@ The idea is this: if the same number of deaths is spread over the grid, most blo
 Where deaths happen matters as much as how likely they are. For $\mu=0.005$, none of the 40 runs died out in the independent model, but all of them died out in the Gaussian and square area models. This means that looking only at the average death rate is not enough to tell how long the system will last. A pattern that can repair itself may survive scattered damage but not damage gathered in one place. This result is limited to this model and the conditions tried. Different square sizes and a special control for the square model can be studied in the future.
 
 \section*{Reproducibility}
-The code, data and figures of the original experiments are on the main branch of the repository \url{https://github.com/yildizaliyigit067-dotcom/CA}. The extra square experiment is in a separate package, \path{Notebook07_ek.zip}. The following commands are used to reproduce the original experiments:
+The code, data and figures of the original experiments are on the main branch of the repository \url{https://github.com/yildizaliyigit067-dotcom/CA}. The extra square experiment is in the same repository. The following commands are used to reproduce the original experiments:
 \begin{verbatim}
 python -m pytest analysis/tests -q
 python analysis/experiments.py all
 python analysis/make_figures.py
 python analysis/crosscheck_nb06.py
 \end{verbatim}
-The original experiment CSV files record the random number keys of the starting grid and the death process. To run the extra square experiment again, use the command \texttt{python analysis/square\_experiment.py} in the main folder of the extra package.
+The original experiment CSV files record the random number keys of the starting grid and the death process. To run the extra square experiment again, use the command \texttt{python analysis/square\_experiment.py} in the main folder of the repository.
 
 \section*{Statement on the use of AI}
-Claude and ChatGPT were used in the weekly exercises to help with explanations, coding, debugging, graphs, understanding results, and writing answers. About 11,500 extra simulations were run. The data and figures were prepared, and the first draft of the report was written. A large part of the results in this paper comes from these extra experiments. More details are in the \path{AI_NOTES.md} file in the repository.
+Claude and ChatGPT were used in the weekly exercises to help with explanations, coding, debugging, graphs, understanding results, and writing answers. About 11,500 extra simulations were run. The data and figures were prepared, and the first draft of the report was written. A large part of the results in this paper comes from these extra experiments. The code of the square area experiment was rewritten and run with Claude. More details are in the \path{AI_NOTES.md} file in the repository.
 
 \section*{Acknowledgments}
 I am sincerely grateful to my advisor, Prof.\ Ahmet Levent Subasi. He gave me the idea of working on cellular automata and Conway's Game of Life. With the idea of the control model and his feedback, he supported me at every stage.
