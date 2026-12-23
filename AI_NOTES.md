@@ -87,7 +87,7 @@ The preliminary scientific report was AI-drafted for supervisor review. Any futu
 Further technical details are documented in `VALIDATION_REPORT.md` and `CHANGELOG.md`.
 
 
-## Final Revisions (December 2026, Claude)
+## Final Revisions December 2026
 The original code for the square area experiment was not available, so I wrote it again using the description in the paper and ran the experiment (analysis/square_experiment.py, results/square_runs.csv). Section 7.7 and Table 3 now use the results from this run.
 
 Figure 5 was redrawn to make sure the legend does not cover any bars.
