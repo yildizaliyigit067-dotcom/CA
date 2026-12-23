@@ -1,0 +1,380 @@
+% XeLaTeX ile derleyin (Overleaf: Menu > Compiler > XeLaTeX)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
+\usepackage{polyglossia}
+\setdefaultlanguage{turkish}
+\usepackage{graphicx,booktabs,makecell,float,caption,titlesec,url,hyperref}
+\hypersetup{hidelinks}
+\urlstyle{same}
+\captionsetup{justification=justified,singlelinecheck=false,font=normalsize,skip=6pt}
+\titleformat{\section}{\fontsize{12}{15}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\emergencystretch=2em
+\begin{document}
+
+\begin{center}
+{\fontsize{16}{20}\selectfont\bfseries Aynı Ölüm Olasılığı, Farklı Sonuçlar: Conway’in Yaşam\\ Oyunu’nda Kümelenmiş Rastgele Ölümler\par}
+\vspace{18pt}
+Ali Yiğit Yıldız\par\vspace{6pt}
+Danışman: Prof. Levent Subaşı, İstanbul Teknik Üniversitesi (İTÜ)\par\vspace{18pt}
+{\fontsize{12}{15}\selectfont\bfseries Özet}
+\end{center}
+
+Bu çalışmada Conway’in Yaşam Oyunu’na rastgele hücre ölümü ekledim: her güncellemeden sonra her canlı hücre μ olasılığıyla ölüyor. Sorum şuydu: ölme olasılığı aynı kalırsa, ölümlerin ızgaranın neresinde olduğu fark eder mi? İki durumu karşılaştırdım. Bağımsız modelde her hücre ayrı ayrı seçiliyor. Kümelenmiş (Gaussian) modelde ise yakın hücreler birlikte seçilmeye yatkın. 60 × 60 ızgarada, \%35 başlangıç yoğunluğu ve μ = 0,005 ile bağımsız modeldeki 40 deneyin hiçbiri 3000 adımda sönmedi. Kümelenmiş modelde ise 40 deneyin hepsi söndü (medyan 841 adım). Bunun nedenini 2 × 2 blok ile açıklıyorum. Blok tek hücresini kaybederse kendini onarıyor, aynı anda en az iki hücresini kaybederse yok oluyor. Kümelenmiş ölüm bu ikinci durumu çok daha sık yaratıyor. Sonuçlar incelenen koşullarla sınırlıdır.
+
+\section*{1. Giriş}
+
+Hücresel otomatlar, hücrelerin durumlarını komşularına göre belirleyen ızgara modelleridir. Basit kurallardan karmaşık davranışlar ortaya çıkabilir [17,18]. Conway’in Yaşam Oyunu [4] bunun iki boyutlu bir örneğidir. Rastgele başlangıçtan sonra sistem değişmeyen yapılar ve düzenli olarak tekrar eden yapılar oluşturabilir. Bu davranışlar daha önce de araştırılmıştır [1,2,3].
+
+Yaşam Oyunu’na rastgelelik eklemek, oluşan yapıların ne kadar dayanıklı olduğunu incelemeyi sağlar. Önceki araştırmalarda kurallara rastgelelik eklenmiş ve hücrelerin güncellenme biçimi değiştirilmiştir [3,13,14,15]. Boş ızgaradan geri dönüş olmadığı için bu tür modeller “soğurucu durum” geçişleriyle de ilişkilidir (soğurucu durum, sistemin bir kez girince çıkamadığı durumdur) [6].
+
+Çalışmaya temel hücresel otomatlar ve Yaşam Oyunu üzerine haftalık alıştırmalarla başladım (Bölüm 2). Sonra modele rastgele hücre ölümü ekledim ve ölüm yerlerinin sonucu nasıl etkilediğini araştırdım. Farklı ızgara boyutları, başlangıç yoğunlukları, bir kontrol modeli ve blok deneyleri kullandım.
+
+\section*{2. Bilimsel arka plan}
+
+Hazırlık aşamasında temel hücresel otomatları ve Wolfram’ın 256 kuralını inceledim [12,17,18]. Daha sonra Yaşam Oyunu’nda blok, beehive, blinker, toad ve glider yapılarını oluşturdum. Bu yapılardan blok ve beehive hiç değişmez, blinker ise iki adımda bir tekrar eder. Bu ayrım Bölüm 7.4’te önemli olacak.
+
+\section*{3. Araştırma soruları ve hedefler}
+
+1. Bağımsız ölümlerde yoğunluk, aktivite ve sönme oranı μ ile nasıl değişir?
+
+2. Eşit ölüm olasılığında mekânsal kümelenme sistemin uzun vadeli kaderini değiştirir mi?
+
+3. Etki ölümlerin mekânsal düzeninden mi, yoksa sayılarındaki daha büyük dalgalanmalardan mı kaynaklanır?
+
+4. Sonuçlar L, p\textsubscript{0}, ortalama penceresi ve σ değiştiğinde korunur mu?
+
+5. Etkiyi hangi mikroskobik mekanizma açıklayabilir?
+
+\section*{4. Model tanımları}
+
+Izgara L × L boyutundadır. Hücreler canlı (1) veya ölü (0) olabilir. Karşılıklı kenarlar birbirine bağlıdır. Başlangıçta her hücre p olasılığıyla canlıdır. Yoğunluk, canlı hücre sayısının toplam hücre sayısına oranıdır. Aktivite, iki adım arasında durumu değişen hücrelerin oranıdır.
+
+\textbf{Modelin dinamiği:} Önce Conway’in B3/S23 kuralları uygulanır, ardından rastgele ölüm gerçekleştirilir.
+
+\textbf{Ölüm maskesi:} Hangi konumların ölüm için seçildiğini gösterir. Yeni doğanlar dahil, güncelleme sonrasında canlı olan işaretli hücreler kaldırılır. Hiç canlı hücre kalmadığında sistem söner. Boş ızgarada yeni hücre doğmaz. Bu çalışmada sönmenin ne kadar hızlı gerçekleştiğini inceliyoruz.
+
+\textbf{Bağımsız ölüm:} Her konum her adımda diğerlerinden bağımsız olarak μ olasılığıyla seçilir.
+
+\textbf{Kümelenmiş ölüm:} Önce rastgele sayılardan oluşan L × L ızgara hazırlanır. Gaussian filtre yakın konumlardaki değerleri birbirine benzetir. σ, filtrenin etki genişliğini belirler.
+
+Bunu şöyle yaptım. Her hücreye standart normal dağılımdan bir sayı verilir. Gaussian filtre her sayıyı komşularının ağırlıklı ortalamasıyla değiştirir. Yakın komşunun ağırlığı büyük, uzak olanınki küçüktür. Ortalama almak sayıların yayılımını daralttığı için sonuç, yayılımı tekrar 1 olacak şekilde bir sabite (N) bölünür: z = (filtrelenmiş değer) / N. Sonra u = Φ(z) hesaplanır. Φ, standart normal dağılımda z’den küçük bir değer gelme olasılığıdır, bu yüzden u 0 ile 1 arasında eşit dağılır. u \textless{} μ olan hücreler işaretlenir. Böylece her hücrenin seçilme olasılığı tam olarak μ kalır, ama komşu hücrelerin u değerleri birbirine benzediği için birlikte seçilirler. Her adımda yeni maske hazırlanır.
+
+\textbf{Dalgalanma kontrolü:} Kümelenmiş modelde bazı adımlarda daha çok, bazı adımlarda daha az konum seçilir. Kontrol modelinde her adımın seçilen konum oranı alınır ve bu oranla konumlar bağımsız seçilir. Böylece ölüm sayısındaki değişimler korunur, yakın konumların birlikte seçilmesi kaldırılır.
+
+\section*{5. Hesaplamalı yöntem}
+
+Simülasyonları Python ile yaptım; hesaplamada NumPy [5], SciPy [16] ve Numba [11] kullanıldı. Her adımda önce Conway kuralları uygulandı, sonra seçilen canlı hücreler kaldırıldı. Karşılaştırılan modeller aynı başlangıç ızgaralarını kullandı. Rastgele sayı üreticisinin başlangıç değerleri (tohumlar) kaydedildi, böylece deneyler aynı koşullarda tekrar çalıştırılabilir. Gaussian filtrede ızgaranın karşılıklı kenarları birbirine bağlıdır.
+
+Geç dönem yoğunluğu son W adımın ortalamasıdır. T = 800 için W = 160, T = 3000 için W = 50, 160 ve 500 kullanıldı. Deneyler arasındaki değişkenlik standart sapmayla gösterildi. Sönme oranı, sönen deney sayısının toplam deney sayısına oranıdır. Deney sonunda yaşayan sistemlerin kesin sönme zamanı bilinmez. Yarısından azı söndüyse medyan 3000’den büyüktür. Gerçekleşen ölüm oranı:
+
+\begin{center}
+f = (tüm adımlarda kaldırılan hücre sayısı) / (tüm adımlarda Life sonrası ölüme maruz kalan canlı hücre sayısı)
+\end{center}
+
+Bir koşulun tüm adım ve deneyleri birleştirilir. Payda tüm ızgara değil, ölüme maruz kalan popülasyondur.
+
+Uzun vadeli sınıflandırma: 3000 adım içinde boşalan ızgara sönmüş sayılır. Ölüm yokken aynı ızgaranın tekrar edip etmediği kontrol edilir. Ölüm varken 2700 ve 3000. adımlardaki ızgaralar rastgele ölüm olmadan 30 adım ilerletilir. Değişmeyen yapılar durağan, tekrar edenler periyodik, diğerleri etkin olarak sınıflandırılır. İki sınıflandırma farklıysa sonuç belirsizdir.
+
+\section*{6. Deney tasarımı}
+
+\textbf{A. Ölüm olasılığı taraması:} L = 60, p = 0,35, T = 3000, koşul başına 40 tekrar. μ değerleri: 0, 0,001, 0,002, 0,003, 0,005, 0,0075, 0,01, 0,015, 0,02, 0,03, 0,05, 0,1. Üç model, σ = 2. Toplam 1360 deney.
+
+\textbf{B. Ölüm oranı:} A deneylerinde gerçekleşen ölüm oranı ölçüldü. Ayrıca koşul başına 2000 maske ile seçilme oranı ve komşuların birlikte seçilmesi incelendi.
+
+\begin{figure}[H]
+\includegraphics[width=1\linewidth]{figures/sekil1.png}
+\caption*{Şekil 1. Bağımsız ve kümelenmiş ölüm örnekleri (L = 60, p\textsubscript{0} = 0,35).}
+\end{figure}
+
+\textbf{C. Sistem boyutu:} L = 40, 60, 80, 100, 140, 200 ve μ = 0,005 veya 0,02. Bağımsız ve kümelenmiş modeller, koşul başına 40 tekrar. Toplam 960 deney.
+
+\textbf{D. Başlangıç koşulları:} p = 0,20, 0,35, 0,50 ve μ = 0,005 veya 0,02 (480 deney). Başlangıç ızgarasının ve ölüm sürecinin etkilerini ayırmak için 12 başlangıç ızgarası ile 12 ölüm rastgelelik dizisi eşleştirildi (576 deney).
+
+\textbf{E. Uzun vadeli davranış:} A'daki her deneyin sınıflandırılması.
+
+\textbf{F. Kümelenme genişliği ve mekanizma:} kümelenmiş ve kontrol modellerinde σ = 1, 2, 4 ve μ = 0,002, 0,005, 0,01, 0,02 (960 deney). 32 × 32 torusta tek başına duran blok, beehive ve blinker ömürleri: 3 yapı × 3 model × 2 ölüm olasılığı (μ = 0,005 ve 0,02) × 400 tekrar (7200 deney).
+
+\textbf{G. Yalnız bloklardan oluşan ızgaralar:} 60 × 60 ızgaraya birbirine değmeyen 6 blok yerleştirildi; bağımsız ve kümelenmiş modeller, μ = 0,005 ve 0,02, koşul başına 200 deney.
+
+\textbf{H. Kare bölge deneyi:} Gaussian yerine 4 × 4 kare bölgelerle ölüm (Bölüm 7.7).
+
+\section*{7. Bulgular}
+
+\subsection*{7.1 Bağımsız ölüm (A)}
+
+Sonuçlar Tablo 1 ve Şekil 2’de görülüyor. Ölüm yokken 800. adımda geç yoğunluk 0,049 ± 0,019’dur. Ölüm olasılığı arttıkça yoğunluk düşer. Bağımsız modelde μ = 0,005 için hiç sönme görülmedi. μ = 0,0075 için 4/40, μ = 0,015 için 31/40 deney söndü. μ = 0,03 ve üzerindeki koşullarda tüm deneyler söndü. Düşük ölüm olasılığında kalan yapılar çoğunlukla durağandır. Bu nedenle yoğunluk sıfır olmasa da aktivite çok düşüktür.
+
+Geç yoğunluğu son 50 adım yerine son 500 adımdan hesaplayınca, μ = 0,01 çevresi dışında sonuç \%5’ten az değişti; orada fark yaklaşık \%15 oldu. Deneyden deneye görülen farklar, tek bir deneyin kendi içinde zamanla değişmesinden daha büyüktü. Örneğin μ = 0,005 için 3000. adımdaki yoğunluğun deneyler arasındaki standart sapması 0,0026’dır.
+
+\begin{table}[H]
+\caption*{Tablo 1. Deney A seçili sonuçları (L=60, p=0,35, satır başına 40 tekrar). ρ̄ : geç yoğunluk ± SD, ā: son 50 adım etkinliği, f/μ: gerçekleşen ölüm oranının μ’ya oranı. Tam tablo: \path{results/tables/expA_B_E_sweep_summary.csv}.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{μ} & \textbf{ρ̄ (800)} & \textbf{ρ̄ (3000)} & \textbf{Aktivite} & \textbf{Sönme} & \textbf{Medyan} & \textbf{f/μ} \\
+\midrule
+Bağımsız & 0 & \makecell{0,0494\\±0,0190} & \makecell{0,0296\\±0,0077} & 0,00945 & 0/40 & \textgreater{} 3000 & – \\
+Bağımsız & 0,001 & \makecell{0,0301\\±0,0185} & \makecell{0,0090\\±0,0030} & 0,00005 & 0/40 & \textgreater{} 3000 & 1,008 \\
+Bağımsız & 0,002 & \makecell{0,0165\\±0,0114} & \makecell{0,0088\\±0,0032} & 0,00003 & 0/40 & \textgreater{} 3000 & 0,994 \\
+Bağımsız & 0,005 & \makecell{0,0101\\±0,0051} & \makecell{0,0065\\±0,0026} & 0,00007 & 0/40 & \textgreater{} 3000 & 0,992 \\
+Bağımsız & 0,01 & \makecell{0,0067\\±0,0025} & \makecell{0,0019\\±0,0014} & 0,00004 & 6/40 & \textgreater{} 3000 & 1,001 \\
+Bağımsız & 0,02 & \makecell{0,0021\\±0,0015} & \makecell{0,0000\\±0,0002} & 0,00000 & 39/40 & 1130 & 0,995 \\
+Bağımsız & 0,05 & \makecell{0,0000\\±0,0000} & \makecell{0,0000\\±0,0000} & 0,00000 & 40/40 & 222 & 1,000 \\
+Kontrol & 0,002 & \makecell{0,0206\\±0,0178} & \makecell{0,0076\\±0,0028} & 0,00004 & 0/40 & \textgreater{} 3000 & 1,001 \\
+Kontrol & 0,005 & \makecell{0,0110\\±0,0079} & \makecell{0,0046\\±0,0022} & 0,00005 & 0/40 & \textgreater{} 3000 & 0,997 \\
+Kontrol & 0,01 & \makecell{0,0064\\±0,0024} & \makecell{0,0012\\±0,0011} & 0,00003 & 13/40 & \textgreater{} 3000 & 0,995 \\
+Kontrol & 0,02 & \makecell{0,0013\\±0,0012} & \makecell{0,0000\\±0,0000} & 0,00000 & 40/40 & 954 & 0,995 \\
+Kümelenmiş & 0,001 & \makecell{0,0320\\±0,0203} & \makecell{0,0016\\±0,0026} & 0,00038 & 18/40 & \textgreater{} 3000 & 1,021 \\
+Kümelenmiş & 0,002 & \makecell{0,0191\\±0,0152} & \makecell{0,0001\\±0,0003} & 0,00000 & 37/40 & 1690 & 1,007 \\
+Kümelenmiş & 0,005 & \makecell{0,0034\\±0,0062} & \makecell{0,0000\\±0,0000} & 0,00000 & 40/40 & 841 & 0,996 \\
+Kümelenmiş & 0,01 & \makecell{0,0002\\±0,0008} & \makecell{0,0000\\±0,0000} & 0,00000 & 40/40 & 458 & 0,992 \\
+Kümelenmiş & 0,02 & \makecell{0,0000\\±0,0000} & \makecell{0,0000\\±0,0000} & 0,00000 & 40/40 & 240 & 0,993 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\includegraphics[width=1\linewidth]{figures/sekil2.png}
+\caption*{Şekil 2. Ölüm olasılığına göre yoğunluk ve sönme yüzdesi.}
+\end{figure}
+
+\subsection*{7.2 Ölüm modellerinin eşleştirilmesi (B)}
+
+Ölüm oranlarının eşitliğini 2000 maske ile kontrol ettim. σ = 2 için hedef μ = 0,005, 0,02 ve 0,1 iken ölçülen seçilme oranları sırasıyla 0,00491, 0,02016 ve 0,10017 oldu. Gerçekleşen ölüm oranının hedefe oranı 33 koşulda 0,985 ile 1,026 arasındaydı. μ = 0,02 iken seçilen bir konumun komşusunun da seçilme olasılığı kümelenmiş modelde 0,67, bağımsız modelde 0,02 idi. Kümelenmiş modelde adımlar arasındaki seçilme oranının standart sapması yaklaşık dört kat büyüktü.
+
+\begin{figure}[H]
+\includegraphics[width=1\linewidth]{figures/sekil3.png}
+\caption*{Şekil 3. Gerçekleşen ölüm oranları, dalgalanmalar ve komşu hücrelerin işaretlenme olasılığı.}
+\end{figure}
+
+\subsection*{7.3 Kümelenmiş ölüm ve dalgalanma kontrolü (A ve F)}
+
+Aynı ölüm olasılığında kümelenmiş model daha sık ve daha erken söndü. μ = 0,005 için 40 deneyin tamamı söndü (medyan 841 adım), bağımsız modelde hiçbiri sönmedi. μ = 0,002 için bile kümelenmiş modelde 37/40 deney söndü.
+
+μ = 0,005 için kontrol modelinde de hiç sönme görülmedi. μ = 0,01 için kontrol 13/40, bağımsız model 6/40, kümelenmiş model 40/40 sönme gösterdi. Düşük ölüm olasılığındaki büyük fark yalnızca ölüm sayısındaki değişimlerle açıklanamaz.
+
+\begin{figure}[H]
+\includegraphics[width=0.98\linewidth]{figures/sekil4.png}
+\caption*{Şekil 4. Filtre genişliğine göre sönme yüzdesi (3000 adım).}
+\end{figure}
+
+Şekil 4 kümelenme genişliğinin etkisini gösterir. μ ≥ 0,005 için σ = 1, 2 ve 4 değerlerinin hepsinde kümelenmiş ölüm bütün deneyleri söndürdü. Kontrol modeli yalnızca en geniş filtrede (σ = 4) ve μ ≥ 0,01 iken kümelenmiş modele yaklaştı (μ = 0,01’de 36/40). Bu durumda adımdan adıma ölen hücre sayısı çok değişiyor ve bu dalgalanma tek başına da sönmeye yol açıyor. σ ≤ 2 ve μ ≤ 0,005 için böyle değil.
+
+\subsection*{7.4 Mekanizma: durağan yapıların kendini onarması}
+
+Ölüm varken 3000 adım sonunda hayatta kalan yapılar çoğunlukla durağandır. Bağımsız modelde (L = 60, μ = 0,005) 3000. adımda saydığım 241 yapının 223’ü (\%93) bloktu ve bloklar canlı hücrelerin \%96’sını oluşturuyordu. Kalan 18 parça 1–3 hücreliydi. Bunlar büyük olasılıkla sayım anında yeni hasar görmüş parçalardır (ızgara kenarında bölünmüş görünenler de olabilir). En sık görüleni 2 × 2 bloktur. Bloğun bir hücresi ölürse L biçiminde üç hücre kalır. Bu üç hücrenin ikişer canlı komşusu olduğu için yaşarlar. Boşalan köşenin üç canlı komşusu olduğu için orada yeni hücre doğar. Yani blok bir adımda onarılır.
+
+İki hücre birden ölürse kalan iki hücrenin yalnızca birer komşusu olur ve ölürler; hiçbir boş hücrenin de üç komşusu olmaz. Blok yok olur. Demek ki blok için önemli olan, aynı adımda en az iki hücresinin seçilme olasılığıdır. Bu olasılığa q diyelim. Bağımsız modelde q hesapla bulunabilir: 1’den “hiçbiri ölmez” ve “tam biri ölür” olasılıkları çıkarılır:
+
+\begin{center}
+q = 1 − (1 − μ)\textsuperscript{4} − 4μ(1 − μ)\textsuperscript{3}
+\end{center}
+
+μ = 0,005 için q ≈ 0,00015’tir. Bloğun 3000 adımın hepsinden sağ çıkma olasılığı (1 − q)\textsuperscript{3000} ≈ 0,64, yani 400 blokta yaklaşık 256’dır. Simülasyonda 252 blok yaşadı. Medyan ömür, (1 − q)\textsuperscript{t} = 1/2 eşitliğinden t = ln 2 / (−ln(1 − q)) olarak bulunur. Kümelenmiş modelde ve kontrolde q’yu yalnızca ölüm maskelerinden, Yaşam Oyunu’nu çalıştırmadan ölçtüm (Tablo 2).
+
+Kümelenmiş modelde q = 0,0057 ölçüldü; bu, bağımsız modeldekinin yaklaşık 38 katıdır.
+
+\begin{table}[H]
+\caption*{Tablo 2. Tek başına duran blok, μ = 0,005: maskeden tahmin ve 400 bloğun simülasyonu.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\textbf{Model} & \textbf{q} & \textbf{Tahmini medyan} & \textbf{Simülasyon medyanı} \\
+\midrule
+Bağımsız & 0,00015 & 4652 & \textgreater{} 3000 \\
+Kontrol & 0,00044 & 1579 & 1093 \\
+Kümelenmiş & 0,0057 & 121 & 124 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Bağımsız ve kümelenmiş modellerde tahmin simülasyona yakındır. Kontrol modelinde ise tahmin belirgin biçimde yüksektir (1579’a karşı 1093). Kontrolde iki hücrelik kayıp nadirdir ve çoğunlukla çok hücrenin seçildiği adımlarda olur, bu yüzden q’yu ölçmek daha zordur; farkın tam nedenini henüz belirleyemedim.
+
+Altı yalıtılmış bloktan oluşan ızgaralar da test edildi (koşul başına 200 deney). μ = 0,005 için bağımsız modelde 1/200, kümelenmiş modelde 200/200 deney söndü (medyan 400 adım). Bu, rastgele başlangıçlarla görülen farka benziyor. Bunlar simülasyon sonuçlarıdır, matematiksel ispat değildir.
+
+Beehive ve blinker’da sonuç ters yönde: kümelenmiş modelde daha uzun yaşadılar (medyan ömür beehive için 63’e karşı 26, blinker için 70’e karşı 46 adım; μ = 0,005). Olası açıklama şudur: bu yapılar tek hücre kaybıyla da bozulabiliyor. Kümelenmede ölümler bir araya toplandığı için yapının “en az bir hücresinin vurulduğu” adımlar daha seyrek olur. Maskelerle yaptığım ölçümde bu olasılık beehive için 0,030’dan 0,015’e, blinker için 0,015’ten 0,009’a iniyor. Yani kümelenmiş ölüm her yapıyı aynı şekilde etkilemiyor.
+
+\begin{figure}[H]
+\includegraphics[width=0.92\linewidth]{figures/sekil5.png}
+\caption*{Şekil 5. Yalıtılmış yapıların yok olma yüzdesi (μ = 0,005, 3000 adım, 400 tekrar).}
+\end{figure}
+
+\subsection*{7.5 Sistem boyutu (C)}
+
+μ = 0,005 için L = 40–200 aralığında kümelenmiş model her boyutta 40/40 sönme gösterdi. Bağımsız modelde L = 40 için 2/40, L = 60 ve üzeri için 0/40 deney söndü. Kümelenmiş modelde medyan sönme zamanı L = 40 için 647, L = 200 için 1335 adımdı. Bağımsız modelde μ = 0,02 için bu değerler 767 ve 2426 oldu. Büyük ızgarada bütün hücrelerin yok olması daha uzun sürebilir. L = 200 ve μ = 0,02 için sonradan yaptığım deneylerde 31/40 deney söndü. İlk denemelerimde aynı koşulda 20/20 sönme görülmüştü. O denemelerdeki tohum formülüyle 40 ek deney yapıldığında 36/40 söndü. Bu, ilk sonucun örneklemden kaynaklanan bir şans olabileceğini ve tekrar sayısının önemini gösteriyor (Şekil 6).
+
+\begin{figure}[H]
+\includegraphics[width=1\linewidth]{figures/sekil6.png}
+\caption*{Şekil 6. Izgara boyutuna göre sönme yüzdesi ve medyan sönme zamanı. Bilinmeyen medyanlar gösterilmemiştir.}
+\end{figure}
+
+\subsection*{7.6 Başlangıç koşulları (D)}
+
+p = 0,20, 0,35 ve 0,50 için μ = 0,005 bağımsız modelde hiç sönme görülmedi, kümelenmiş modelde tüm deneyler söndü. Başlangıç ızgarasının ve ölüm sürecinin etkisini ayrı incelemek için 12 başlangıç ızgarası ve 12 ölüm tohumu kullanıldı. Bu deneylerde ölüm sürecindeki rastgeleliğin etkisi başlangıç ızgarasının etkisinden daha büyüktü: 800. adımdaki yoğunluk ve sönme zamanı için deneyler arasındaki farkların başlangıç ızgarasından gelen payı en fazla yaklaşık \%7 çıktı (μ = 0,005 ve 0,02; iki model). (Şekil 7).
+
+\begin{figure}[H]
+\includegraphics[width=1\linewidth]{figures/sekil7.png}
+\caption*{Şekil 7. Başlangıç yoğunluğuna göre sönme yüzdesi ve geç dönem yoğunluğu.}
+\end{figure}
+
+\subsection*{7.7 Kare bölge ölüm deneyi}
+
+Gaussian filtreye özgü olmayan bir etki olup olmadığını incelemek için ikinci bir kümelenmiş ölüm yöntemi denendi. 60 × 60 ızgara, \%35 başlangıç yoğunluğu, μ = 0,005 ve 3000 adım sınırı kullanıldı. Her model 40 kez çalıştırıldı. Aynı tekrar numarasındaki modeller aynı başlangıç ızgarasını kullandı. Bu ek deneyde yeni rastgele başlangıç değerleri kullanıldığı için Gaussian medyanı (820) ilk taramadaki 841 adımdan farklıdır.
+
+Kare modelinde her adımda rastgele başlangıç konumları seçilir. Her konumdan başlayan 4 × 4 bölge ölüm için işaretlenir. Bölgeler üst üste gelebilir ve ızgara kenarından karşı tarafa devam edebilir. Bölge seçme olasılığı, her hücrenin işaretlenme olasılığı \%0,5 olacak şekilde ayarlanmıştır.
+
+\begin{table}[H]
+\caption*{Tablo 3. Ek deneylerin sonuçları. Ölüm oranı, kaldırılan canlı hücrelerin ölüme maruz kalan canlı hücrelere oranıdır.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\textbf{Model} & \textbf{Sönen} & \textbf{Medyan adım} & \textbf{Ölüm oranı} \\
+\midrule
+Bağımsız & 0/40 & \textgreater{} 3000 & \%0,502 \\
+Gaussian & 40/40 & 820 & \%0,506 \\
+Kare bölge & 40/40 & 740 & \%0,490 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\includegraphics[width=0.85\linewidth]{figures/sekil8.png}
+\caption*{Şekil 8. Kare bölge deneyinde sönme yüzdesi (3000 adım, model başına 40 tekrar).}
+\end{figure}
+
+Kare ve Gaussian modellerinde tüm deneyler sönerken bağımsız modelde hiçbir deney sönmedi. Bu sonuç, incelenen koşulda etkinin yalnızca Gaussian filtreye özgü olmadığını destekler. Kare modelinin her koşulda daha güçlü olduğu sonucuna varılamaz. Farklı kare boyutları ve kare modeline özel dalgalanma kontrolü henüz test edilmemiştir. (Şekil 8).
+
+Ek deneyin kodu ve verileri \path{Notebook07_ek.zip} dosyasındaki \path{analysis/square_experiment.py} ve \path{results/square_runs.csv} dosyalarında yer alır.
+
+\subsection*{7.8 Uzun vadeli davranış (E)}
+
+Tablo 4, A deneyindeki tekrarların 3000 adım sonunda ne durumda olduğunu gösterir. Ölüm varken bağımsız ve kontrol modellerinde hayatta kalan tekrarların neredeyse hepsi durağandır. Kümelenmiş modelde ise μ = 0,001 için bile 40 tekrarın 18’i sönmüş, μ ≥ 0,003 için hepsi sönmüştür. Ölüm yokken (μ = 0) 39 tekrar periyodiktir, 1 tekrarda 3000 adım içinde tekrar bulunamamıştır.
+
+\begin{table}[H]
+\caption*{Tablo 4. Uzun vadeli sınıflandırma (koşul başına 40 tekrar). Seçili μ değerleri gösterilmiştir.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{μ} & \textbf{Sönen} & \textbf{Durağan} & \textbf{Periyodik} & \textbf{Etkin} & \textbf{Belirsiz} \\
+\midrule
+Bağımsız & 0 & 0 & 0 & 39 & 0 & 0 \\
+Bağımsız & 0,001 & 0 & 37 & 1 & 0 & 2 \\
+Bağımsız & 0,002 & 0 & 40 & 0 & 0 & 0 \\
+Bağımsız & 0,005 & 0 & 40 & 0 & 0 & 0 \\
+Bağımsız & 0,01 & 6 & 34 & 0 & 0 & 0 \\
+Bağımsız & 0,02 & 39 & 1 & 0 & 0 & 0 \\
+Kontrol & 0,001 & 0 & 38 & 0 & 1 & 1 \\
+Kontrol & 0,002 & 0 & 40 & 0 & 0 & 0 \\
+Kontrol & 0,005 & 0 & 40 & 0 & 0 & 0 \\
+Kontrol & 0,01 & 13 & 27 & 0 & 0 & 0 \\
+Kontrol & 0,02 & 40 & 0 & 0 & 0 & 0 \\
+Kümelenmiş & 0,001 & 18 & 12 & 4 & 0 & 6 \\
+Kümelenmiş & 0,002 & 37 & 3 & 0 & 0 & 0 \\
+Kümelenmiş & 0,005 & 40 & 0 & 0 & 0 & 0 \\
+Kümelenmiş & 0,01 & 40 & 0 & 0 & 0 & 0 \\
+Kümelenmiş & 0,02 & 40 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section*{8. Sonuçları nasıl karşılaştırdım}
+
+Sonuçları deney sayısı, sönme yüzdesi, ortalama, medyan ve standart sapma ile karşılaştırdım. μ = 0,005 için 0/40 ile 40/40 arasındaki fark belirgindir. Küçük farkları aynı kesinlikle yorumlayamam. 3000 adım sonunda yaşayan sistemlerin ne zaman söneceği bilinmez. Bu nedenle onları sönmüş saymadım. Yarısından azı sönen koşullarda medyan sönme zamanı 3000’den büyüktür.
+
+\section*{9. Tartışma}
+
+Denediğim düşük ölüm olasılıklarında kümelenmiş ölümler, bağımsız ölümlerden çok daha çabuk sönmeye yol açtı. Ölen hücre oranları neredeyse aynı olduğu için bunun nedeni daha fazla hücre öldürülmesi değil.
+
+Kontrol modeli, adımdan adıma ölüm sayısındaki değişimi koruyup yalnızca yakınlığı kaldırır. σ = 2 ve düşük μ için kontrol modeli bağımsız modele benzediğinden, fark esas olarak ölümlerin yakın olmasından geliyor. Yine de dalgalanmanın hiç etkisi yok diyemem: tek blok deneyinde kontrol modelinin medyan ömrü 1093 adımken bağımsız modelinki 3000’den büyüktü.
+
+Mantığı şöyle: aynı sayıda ölüm ızgaraya dağılırsa çoğu blok en fazla bir hücre kaybeder ve onarılır. Ölümler bir yere toplanırsa bazı bloklar iki veya daha fazla hücre kaybeder. Bölüm 7.4’teki sayıma göre hayatta kalan yapıların çoğu bloktur. Bu yüzden bloğun davranışı bütün sistemin kaderini büyük ölçüde belirliyor gibi görünüyor.
+
+Önceki çalışmalarla ilişki: Yaşam Oyunu’na farklı biçimlerde rastgelelik eklenmiştir [3,9,10,13,14,15]. İlk literatür taramamda bu çalışmadaki gibi kümelenmiş ölüm kullanan bir araştırma bulunmadı. Ancak tarama kapsamlı değildir. Ekoloji alanında yakın bölgelerde gerçekleşen bozulmaların sönme riskini artırabildiği bilinmektedir [7,8]. Bu araştırmanın katkısı, aynı hücre başına ölüm olasılığında iki modeli karşılaştırmak, ölüm sayısındaki değişimleri kontrol etmek ve Yaşam Oyunu’ndaki blokların kendini onarmasının etkisini incelemektir. Bloğun kendini onarması daha önce bilinen bir özelliktir. Burada önemli olan bu özelliğin rastgele ölüm altındaki popülasyonun ömrünü nasıl etkilediğidir. Hiebeler [19] farklı bir popülasyon modelinde bitişik bölgelerin birlikte boşalmasını incelemiştir. Hiebeler ve Michaud [20] hücre başına bozulma oranını sabit tutarak mekânsal ve zamansal etkileri karşılaştırmıştır. Bu çalışmalar genel yöntemin yeni olmadığını gösterir. Buradaki katkı adayı, Conway kuralları ve blok onarımı bağlamındaki deneysel karşılaştırmadır.
+
+\section*{10. Sınırlılıklar}
+
+• Izgaralar en fazla 200 × 200, deneyler en fazla 3000 adımdır. Deney sonunda yaşamak sonsuza kadar yaşamak anlamına gelmez.
+
+• Çoğu koşulda 40 tekrar vardır. Daha fazla tekrar küçük farkların daha iyi değerlendirilmesini sağlayabilir.
+
+• Gaussian modelinde üç filtre genişliği, ek kare modelinde ise yalnızca 4 × 4 bölge boyutu incelendi. Zamana bağlı kümelenme incelenmedi.
+
+• Dalgalanma kontrolü genel ölüm oranındaki dalgalanmaları korurken mekânsal korelasyonu kaldırır. Başka kontroller mümkündür.
+
+• Uzun vadeli etiketler etkisi incelenmemiş operasyonel eşiklere (30 güncellemede yerleşme, 300 adım arayla karşılaştırma) dayanır.
+
+• Mekanizma yalıtılmış bloklarda ve yalnız blok içeren popülasyonlarda incelendi. Yapı sayımı yalnızca μ = 0,005, L = 60 bağımsız ölüm koşulunu kapsar. Sonuçlar matematiksel ispat değildir.
+
+• Literatür taraması seçili yayınların erişilebilir özetleri ve bölümleriyle sınırlıdır. Özgünlük kesin olarak doğrulanmış değildir.
+
+\section*{11. Sonuçlar}
+
+Ölümlerin olasılığı kadar yeri de önemlidir. μ = 0,005 için bağımsız modelde 40 deneyin hiçbiri sönmezken Gaussian ve kare bölge modellerinde hepsi söndü. Bunun anlamı, yalnızca ortalama ölüm oranına bakarak sistemin ne kadar dayanacağının söylenemeyeceğidir. Kendini onarabilen bir yapı, dağınık hasara dayanabilir ama aynı yere toplanan hasara dayanamayabilir. Bu sonuç bu modelle ve denenen koşullarla sınırlıdır. Farklı kare boyutları ve kare modeline özel bir kontrol ileride incelenebilir.
+
+\section*{Yeniden üretilebilirlik bilgileri}
+
+Orijinal deneylerin kodu, verileri ve şekilleri https://github.com/yildizaliyigit067-dotcom/CA deposunun main dalındadır. Ek kare deneyi ayrı \path{Notebook07_ek.zip} paketindedir. Orijinal deneylerin yeniden üretimi için aşağıdaki komutlar kullanılır:
+
+\begin{verbatim}
+    python -m pytest analysis/tests -q
+    python analysis/experiments.py all
+    python analysis/make_figures.py
+    python analysis/crosscheck_nb06.py
+\end{verbatim}
+
+Orijinal deney CSV dosyalarında başlangıç ızgarasının ve ölüm sürecinin rastgele sayı anahtarları kaydedilir. Ek kare deneyini yeniden çalıştırmak için ek paketin ana klasöründe python \path{analysis/square_experiment.py} komutu kullanılır.
+
+\vfill
+\section*{Yapay zeka kullanım beyanı}
+
+Haftalık alıştırmalarda Claude ve ChatGPT; açıklama, kod, hata ayıklama, grafik ve sonuç yorumlama ile yazılı cevaplarda kullanıldı. Yaklaşık 11.500 ek simülasyon çalıştırıldı, veri ve şekiller hazırlandı ve ön rapor taslağı yazıldı. Bu makaledeki sonuçların önemli bölümü bu ek deneylere dayanır. Ayrıntılar depodaki \path{AI_NOTES.md} dosyasındadır.
+
+\newpage
+\section*{Kaynakça}
+
+[1] P. Bak, K. Chen and M. Creutz, Self-organized criticality in the ‘Game of Life’, Nature 342, 780–782 (1989). doi:\nolinkurl{10.1038/342780a0}
+
+[2] C. Bennett and M. S. Bourzutschky, ‘Life’ not critical?, Nature 350, 468 (1991).
+
+[3] H. J. Blok and B. Bergersen, Synchronous versus asynchronous updating in the “game of Life”, Phys. Rev. E 59, 3876–3879 (1999). doi:\nolinkurl{10.1103/PhysRevE.59.3876}
+
+[4] M. Gardner, Mathematical Games: The fantastic combinations of John Conway’s new solitaire game “life”, Scientific American 223(4), 120–123 (1970).
+
+[5] C. R. Harris et al., Array programming with NumPy, Nature 585, 357–362 (2020).
+
+[6] H. Hinrichsen, Non-equilibrium critical phenomena and phase transitions into absorbing states, Adv. Phys. 49, 815–958 (2000). doi:\nolinkurl{10.1080/00018730050198152}
+
+[7] A. S. Kallimanis et al., Metapopulation extinction risk under spatially autocorrelated disturbance, Conserv. Biol. 19, 534–546 (2005). doi:\nolinkurl{10.1111/j.1523-1739.2005.00418.x}
+
+[8] J. Liao, Z. Ying, D. E. Hiebeler, Y. Wang, T. Takada and I. Nijs, Species extinction thresholds in the face of spatially correlated periodic disturbance, Sci. Rep. 5, 15455 (2015). doi:\nolinkurl{10.1038/srep15455}
+
+[9] R. Vidunas and A. Vaicekauskas, Conway’s game “Life” perturbed, arXiv:2503.19869 (2025).
+
+[10] L. P. Yaroslavsky, The amazing dynamics of stochastic pattern formation and growth models inspired by the Conway’s Game of Life, arXiv:1304.8104 (2013).
+
+[11] S. K. Lam, A. Pitrou and S. Seibert, Numba: a LLVM-based Python JIT compiler, in Proc. Second Workshop on the LLVM Compiler Infrastructure in HPC (2015).
+
+[12] O. Martin, A. M. Odlyzko and S. Wolfram, Algebraic properties of cellular automata, Commun. Math. Phys. 93, 219–258 (1984). doi:\nolinkurl{10.1007/BF01223745}
+
+[13] R. A. Monetti and E. V. Albano, Critical edge between frozen extinction and chaotic life, Phys. Rev. E 52, 5825–5831 (1995). doi:\nolinkurl{10.1103/PhysRevE.52.5825}
+
+[14] J. Nordfalk and P. Alstrøm, Phase transitions near the “game of Life”, Phys. Rev. E 54, R1025–R1028 (1996). doi:\nolinkurl{10.1103/PhysRevE.54.R1025}
+
+[15] L. S. Schulman and P. E. Seiden, Statistical mechanics of a dynamical system based on Conway’s game of Life, J. Stat. Phys. 19, 293–314 (1978). doi:\nolinkurl{10.1007/BF01011727}
+
+[16] P. Virtanen et al., SciPy 1.0: fundamental algorithms for scientific computing in Python, Nat. Methods 17, 261–272 (2020).
+
+[17] S. Wolfram, Statistical mechanics of cellular automata, Rev. Mod. Phys. 55, 601–644 (1983). doi:\nolinkurl{10.1103/RevModPhys.55.601}
+
+[18] S. Wolfram, Universality and complexity in cellular automata, Physica D 10, 1–35 (1984).
+
+[19] D. Hiebeler, Spatially correlated disturbances in a locally dispersing population model, J. Theor. Biol. 232, 143–149 (2005). doi:\nolinkurl{10.1016/j.jtbi.2004.08.007}
+
+[20] D. E. Hiebeler and I. J. Michaud, Quantifying spatial and temporal variability of spatially correlated disturbances, Ecol. Modell. (2012), 64–73. doi:\nolinkurl{10.1016/j.ecolmodel.2012.03.038}
+
+\end{document}
