@@ -84,7 +84,7 @@ All steps and runs of a condition are combined. The number we divide by is not t
 \textbf{B. Death rate:} The real death rate in the A runs was measured. Also, the selection rate and the joint selection of neighbors were studied with 2000 masks per condition.
 
 \begin{figure}[ht]
-\centering\fig{figures/fig1.png}
+\centering\fig{figures_en/fig1.png}
 \caption{Examples of independent and clustered death ($L=60$, $p_0=0.35$).}
 \end{figure}
 
@@ -138,7 +138,7 @@ Clustered & 0.02 & \pmsd{0.0000}{0.0000} & \pmsd{0.0000}{0.0000} & 0.00000 & 40/
 \end{longtable}}
 
 \begin{figure}[ht]
-\centering\fig{figures/fig2.png}
+\centering\fig{figures_en/fig2.png}
 \caption{Density and die-out percentage by death probability.}\label{fig:sweep}
 \end{figure}
 
@@ -146,7 +146,7 @@ Clustered & 0.02 & \pmsd{0.0000}{0.0000} & \pmsd{0.0000}{0.0000} & 0.00000 & 40/
 I checked that the death rates were equal using 2000 masks. For $\sigma=2$, with targets $\mu=0.005$, 0.02 and 0.1, the measured selection rates were 0.00491, 0.02016 and 0.10017. In 33 conditions, the real death rate divided by the target was between 0.985 and 1.026. At $\mu=0.02$, the chance that a neighbor of a chosen position was also chosen was 0.67 in the clustered model and 0.02 in the independent model. In the clustered model, the standard deviation of the selection rate between steps was about four times larger.
 
 \begin{figure}[ht]
-\centering\fig{figures/fig3.png}
+\centering\fig{figures_en/fig3.png}
 \caption{Real death rates, fluctuations and the chance of neighboring cells being marked.}
 \end{figure}
 
@@ -156,8 +156,9 @@ At the same death probability, the clustered model died out more often and earli
 For $\mu=0.005$, no run died out in the control model either. For $\mu=0.01$, the control model had 13/40 die-outs, the independent model 6/40 and the clustered model 40/40. The large difference at low death probability cannot be explained only by changes in the number of deaths.
 
 \begin{figure}[ht]
-\centering\fig{figures/fig4.png}
+\centering\fig{figures_en/fig4.png}
 \caption{Die-out percentage by filter width (3000 steps).}\label{fig:width}
+\par\smallskip{\small Experiment F uses separate random runs from Experiment A.}
 \end{figure}
 
 Figure~\ref{fig:width} shows the effect of cluster width. For $\mu\ge0.005$, clustered death made all runs die out for $\sigma=1$, 2 and 4. The control model came close to the clustered model only with the widest filter ($\sigma=4$) and $\mu\ge0.01$ (36/40 at $\mu=0.01$). In this case, the number of dead cells changes a lot from step to step, and this fluctuation alone also leads to die-out. This is not true for $\sigma\le2$ and $\mu\le0.005$.
@@ -192,7 +193,7 @@ Grids made of six separate blocks were also tested (200 runs per condition). For
 For the beehive and the blinker, the result is the opposite: they lived longer in the clustered model (median lifetime 63 compared with 26 steps for the beehive, and 70 compared with 46 for the blinker; $\mu=0.005$). A possible explanation is that these patterns can also break after losing just one cell. Because deaths are gathered together in the clustered model, steps in which ``at least one cell of the pattern is hit'' are less common. In my measurement with masks, this chance drops from 0.030 to 0.015 for the beehive and from 0.015 to 0.009 for the blinker. So clustered death does not affect every pattern in the same way.
 
 \begin{figure}[ht]
-\centering\fig{figures/fig5.png}
+\centering\fig{figures_en/fig5.png}
 \caption{Percentage of single patterns that disappeared ($\mu=0.005$, 3000 steps, 400 runs).}
 \end{figure}
 
@@ -200,7 +201,7 @@ For the beehive and the blinker, the result is the opposite: they lived longer i
 For $\mu=0.005$ and $L=40$--200, the clustered model had 40/40 die-outs at every size. In the independent model, 2/40 runs died out for $L=40$ and 0/40 for $L=60$ and above. In the clustered model, the median die-out time was 647 steps for $L=40$ and 1335 for $L=200$. In the independent model with $\mu=0.02$, these values were 767 and 2426. On a large grid, it can take longer for all cells to disappear. In my later experiments with $L=200$ and $\mu=0.02$, 31/40 runs died out. In my first trials, 20/20 die-outs were seen under the same condition. When 40 more runs were done with the seed formula from those trials, 36/40 died out. This shows that the first result may have been due to chance in a small sample, and that the number of runs matters (Figure~\ref{fig:size}).
 
 \begin{figure}[ht]
-\centering\fig{figures/fig6.png}
+\centering\fig{figures_en/fig6.png}
 \caption{Die-out percentage and median die-out time by grid size. Unknown medians are not shown.}\label{fig:size}
 \end{figure}
 
@@ -208,7 +209,7 @@ For $\mu=0.005$ and $L=40$--200, the clustered model had 40/40 die-outs at every
 For $p=0.20$, 0.35 and 0.50 with $\mu=0.005$, no run died out in the independent model and all runs died out in the clustered model. To study the effects of the starting grid and the death process separately, 12 starting grids and 12 death seeds were used. In these runs, the randomness in the death process had a bigger effect than the starting grid: for the density at step 800 and the die-out time, the starting grid explained at most about 7\% of the differences between runs ($\mu=0.005$ and 0.02; two models) (Figure~\ref{fig:start}).
 
 \begin{figure}[ht]
-\centering\fig{figures/fig7.png}
+\centering\fig{figures_en/fig7.png}
 \caption{Die-out percentage and late density by starting density.}\label{fig:start}
 \end{figure}
 
@@ -232,7 +233,7 @@ Square area & 40/40 & 740 & 0.490\%\\
 \end{table}
 
 \begin{figure}[ht]
-\centering\fig[0.8\linewidth]{figures/fig8.png}
+\centering\fig[0.8\linewidth]{figures_en/fig8.png}
 \caption{Die-out percentage in the square area experiment (3000 steps, 40 runs per model).}\label{fig:square}
 \end{figure}
 
@@ -268,6 +269,8 @@ Clustered & 0.01 & 40 & 0 & 0 & 0 & 0\\
 Clustered & 0.02 & 40 & 0 & 0 & 0 & 0\\
 \bottomrule
 \end{tabular}
+
+\smallskip{\footnotesize Note: for $\mu=0$, 1 run did not repeat in 3000 steps. When I ran it longer, it repeated every 2 steps after step 3213.}
 \end{table}
 
 \section{How I compared the results}
@@ -308,6 +311,9 @@ The original experiment CSV files record the random number keys of the starting 
 
 \section*{Statement on the use of AI}
 Claude and ChatGPT were used in the weekly exercises to help with explanations, coding, debugging, graphs, understanding results, and writing answers. About 11,500 extra simulations were run. The data and figures were prepared, and the first draft of the report was written. A large part of the results in this paper comes from these extra experiments. More details are in the \path{AI_NOTES.md} file in the repository.
+
+\section*{Acknowledgments}
+I am sincerely grateful to my advisor, Prof.\ Ahmet Levent Subasi. He gave me the idea of working on cellular automata and Conway's Game of Life. With the idea of the control model and his feedback, he supported me at every stage.
 
 \begin{thebibliography}{20}
 \bibitem{bak} P. Bak, K. Chen and M. Creutz, Self-organized criticality in the `Game of Life', Nature 342, 780--782 (1989). doi:10.1038/342780a0
