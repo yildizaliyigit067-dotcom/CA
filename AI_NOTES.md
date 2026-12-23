@@ -85,3 +85,10 @@ AI tools supported technical explanations, programming, computational experiment
 The preliminary scientific report was AI-drafted for supervisor review. Any future journal manuscript will be prepared in accordance with the target journal's authorship and AI-use policies.
 
 Further technical details are documented in `VALIDATION_REPORT.md` and `CHANGELOG.md`.
+
+
+## Recent fixes (December 2026, Claude)
+
+- Figure 5 was redrawn so that the legend box no longer covers the bar.
+- The run for µ = 0 that had not repeated within 3000 steps (rep 14) was extended: it has period 2 from step 3213 onward.
+- The notes for Table 4 and Figure 4 were added to the LaTeX files.
