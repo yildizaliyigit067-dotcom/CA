@@ -217,7 +217,7 @@ $p=0{,}20$; 0,35 ve 0,50 için $\mu=0{,}005$ bağımsız modelde hiç sönme gö
 \end{figure}
 
 \subsection{Kare bölge ölüm deneyi}\label{sec:kare}
-Gaussian filtreye özgü olmayan bir etki olup olmadığını incelemek için ikinci bir kümelenmiş ölüm yöntemi denendi. $60\times60$ ızgara, \%35 başlangıç yoğunluğu, $\mu=0{,}005$ ve 3000 adım sınırı kullanıldı. Her model 40 kez çalıştırıldı. Aynı tekrar numarasındaki modeller aynı başlangıç ızgarasını kullandı. Bu ek deneyde yeni rastgele başlangıç değerleri kullanıldığı için Gaussian medyanı (820) ilk taramadaki 841 adımdan farklıdır.
+Gaussian filtreye özgü olmayan bir etki olup olmadığını incelemek için ikinci bir kümelenmiş ölüm yöntemi denendi. $60\times60$ ızgara, \%35 başlangıç yoğunluğu, $\mu=0{,}005$ ve 3000 adım sınırı kullanıldı. Her model 40 kez çalıştırıldı. Aynı tekrar numarasındaki modeller aynı başlangıç ızgarasını kullandı. Bu ek deneyde yeni rastgele başlangıç değerleri kullanıldığı için Gaussian medyanı (799) ilk taramadaki 841 adımdan farklıdır.
 
 Kare modelinde her adımda rastgele başlangıç konumları seçilir. Her konumdan başlayan $4\times4$ bölge ölüm için işaretlenir. Bölgeler üst üste gelebilir ve ızgara kenarından karşı tarafa devam edebilir. Bölge seçme olasılığı, her hücrenin işaretlenme olasılığı \%0,5 olacak şekilde ayarlanmıştır.
 
@@ -228,9 +228,9 @@ Kare modelinde her adımda rastgele başlangıç konumları seçilir. Her konumd
 \toprule
 Model & Sönen & Medyan adım & Ölüm oranı\\
 \midrule
-Bağımsız & 0/40 & $>3000$ & \%0,502\\
-Gaussian & 40/40 & 820 & \%0,506\\
-Kare bölge & 40/40 & 740 & \%0,490\\
+Bağımsız & 0/40 & $>3000$ & \%0,498\\
+Gaussian & 40/40 & 799 & \%0,506\\
+Kare bölge & 40/40 & 857 & \%0,509\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -242,7 +242,7 @@ Kare bölge & 40/40 & 740 & \%0,490\\
 
 Kare ve Gaussian modellerinde tüm deneyler sönerken bağımsız modelde hiçbir deney sönmedi. Bu sonuç, incelenen koşulda etkinin yalnızca Gaussian filtreye özgü olmadığını destekler. Kare modelinin her koşulda daha güçlü olduğu sonucuna varılamaz. Farklı kare boyutları ve kare modeline özel dalgalanma kontrolü henüz test edilmemiştir (Şekil~\ref{fig:kare}).
 
-Ek deneyin kodu ve verileri \path{Notebook07_ek.zip} dosyasındaki \path{analysis/square_experiment.py} ve \path{results/square_runs.csv} dosyalarında yer alır.
+Ek deneyin kodu ve verileri GitHub deposundaki \path{analysis/square_experiment.py} ve \path{results/square_runs.csv} dosyalarında yer alır.
 
 \subsection{Uzun vadeli davranış (E)}
 Tablo~\ref{tab:uzun}, A deneyindeki tekrarların 3000 adım sonunda ne durumda olduğunu gösterir. Ölüm varken bağımsız ve kontrol modellerinde hayatta kalan tekrarların neredeyse hepsi durağandır. Kümelenmiş modelde ise $\mu=0{,}001$ için bile 40 tekrarın 18'i sönmüş, $\mu\ge0{,}003$ için hepsi sönmüştür. Ölüm yokken ($\mu=0$) 39 tekrar periyodiktir, 1 tekrarda 3000 adım içinde tekrar bulunamamıştır.
@@ -303,17 +303,17 @@ Mantığı şöyle: aynı sayıda ölüm ızgaraya dağılırsa çoğu blok en f
 Ölümlerin olasılığı kadar yeri de önemlidir. $\mu=0{,}005$ için bağımsız modelde 40 deneyin hiçbiri sönmezken Gaussian ve kare bölge modellerinde hepsi söndü. Bunun anlamı, yalnızca ortalama ölüm oranına bakarak sistemin ne kadar dayanacağının söylenemeyeceğidir. Kendini onarabilen bir yapı, dağınık hasara dayanabilir ama aynı yere toplanan hasara dayanamayabilir. Bu sonuç bu modelle ve denenen koşullarla sınırlıdır. Farklı kare boyutları ve kare modeline özel bir kontrol ileride incelenebilir.
 
 \section*{Yeniden üretilebilirlik bilgileri}
-Orijinal deneylerin kodu, verileri ve şekilleri \url{https://github.com/yildizaliyigit067-dotcom/CA} deposunun main dalındadır. Ek kare deneyi ayrı \path{Notebook07_ek.zip} paketindedir. Orijinal deneylerin yeniden üretimi için aşağıdaki komutlar kullanılır:
+Orijinal deneylerin kodu, verileri ve şekilleri \url{https://github.com/yildizaliyigit067-dotcom/CA} deposunun main dalındadır. Ek kare deneyi de aynı depodadır. Orijinal deneylerin yeniden üretimi için aşağıdaki komutlar kullanılır:
 \begin{verbatim}
 python -m pytest analysis/tests -q
 python analysis/experiments.py all
 python analysis/make_figures.py
 python analysis/crosscheck_nb06.py
 \end{verbatim}
-Orijinal deney CSV dosyalarında başlangıç ızgarasının ve ölüm sürecinin rastgele sayı anahtarları kaydedilir. Ek kare deneyini yeniden çalıştırmak için ek paketin ana klasöründe \texttt{python analysis/square\_experiment.py} komutu kullanılır.
+Orijinal deney CSV dosyalarında başlangıç ızgarasının ve ölüm sürecinin rastgele sayı anahtarları kaydedilir. Ek kare deneyini yeniden çalıştırmak için deponun ana klasöründe \texttt{python analysis/square\_experiment.py} komutu kullanılır.
 
 \section*{Yapay zeka kullanım beyanı}
-Haftalık alıştırmalarda Claude ve ChatGPT; açıklama, kod, hata ayıklama, grafik ve sonuç yorumlama ile yazılı cevaplarda kullanıldı. Yaklaşık 11.500 ek simülasyon çalıştırıldı, veri ve şekiller hazırlandı ve ön rapor taslağı yazıldı. Bu makaledeki sonuçların önemli bölümü bu ek deneylere dayanır. Ayrıntılar depodaki \path{AI_NOTES.md} dosyasındadır.
+Haftalık alıştırmalarda Claude ve ChatGPT; açıklama, kod, hata ayıklama, grafik ve sonuç yorumlama ile yazılı cevaplarda kullanıldı. Yaklaşık 11.500 ek simülasyon çalıştırıldı, veri ve şekiller hazırlandı ve ön rapor taslağı yazıldı. Bu makaledeki sonuçların önemli bölümü bu ek deneylere dayanır. Kare bölge deneyinin kodu Claude ile yeniden yazılıp çalıştırıldı. Ayrıntılar depodaki \path{AI_NOTES.md} dosyasındadır.
 
 \section*{Teşekkür}
 Levent Hocama içten teşekkür ederim. Hücresel otomatlar ve Conway'in Yaşam Oyunu üzerine çalışma fikrini bana o verdi. Kontrol modeli fikri ve geri bildirimleriyle de her aşamada yanımda oldu.
