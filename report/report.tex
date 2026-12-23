@@ -280,7 +280,7 @@ The control model keeps the step-to-step changes in the number of deaths and rem
 
 The idea is this: if the same number of deaths is spread over the grid, most blocks lose at most one cell and are repaired. If the deaths are gathered in one place, some blocks lose two or more cells. According to the count in Section~\ref{sec:mechanism}, most surviving patterns are blocks. So the behavior of the block seems to largely decide what happens to the whole system.
 
-\textbf{Relation to earlier work:} Randomness has been added to the Game of Life in different ways~\cite{blok,vidunas,yaroslavsky,monetti,nordfalk,schulman}. My first literature search did not find a study that uses clustered death in the same way as this one. However, the search was not complete. In ecology, it is known that disturbances in nearby areas can raise the risk of extinction~\cite{kallimanis,liao}. This study compares two models with the same death probability per cell, controls for changes in the number of deaths, and studies the effect of blocks repairing themselves in the Game of Life. That a block can repair itself was already known. What matters here is how this property changes the lifetime of a population under random death. Hiebeler~\cite{hiebeler} studied neighboring areas becoming empty together in a different population model. These studies show that the general idea is not new. The possible contribution here is the experimental comparison with Conway's rules and block repair.
+\textbf{Relation to earlier work:} Randomness has been added to the Game of Life in different ways~\cite{blok,vidunas,yaroslavsky,monetti,nordfalk,schulman}. My first literature search did not find a study that uses clustered death in the same way as this one. However, the search was not complete. In ecology, it is known that disturbances in nearby areas can raise the risk of extinction~\cite{kallimanis,liao}. The contribution of this study is to compare two models with the same death probability per cell, to control for changes in the number of deaths, and to study the effect of blocks repairing themselves in the Game of Life. That a block can repair itself was already known. What matters here is how this property changes the lifetime of a population under random death. Hiebeler~\cite{hiebeler} studied neighboring areas becoming empty together in a different population model. Hiebeler and Michaud~\cite{michaud} compared spatial and temporal effects while keeping the disturbance rate per cell constant. These studies show that the general method is not new. The possible contribution here is the experimental comparison with Conway's rules and block repair.
 
 \section{Limitations}
 \begin{itemize}
@@ -309,7 +309,7 @@ The original experiment CSV files record the random number keys of the starting 
 \section*{Statement on the use of AI}
 Claude and ChatGPT were used in the weekly exercises to help with explanations, coding, debugging, graphs, understanding results, and writing answers. About 11,500 extra simulations were run. The data and figures were prepared, and the first draft of the report was written. A large part of the results in this paper comes from these extra experiments. More details are in the \path{AI_NOTES.md} file in the repository.
 
-\begin{thebibliography}{19}
+\begin{thebibliography}{20}
 \bibitem{bak} P. Bak, K. Chen and M. Creutz, Self-organized criticality in the `Game of Life', Nature 342, 780--782 (1989). doi:10.1038/342780a0
 \bibitem{bennett} C. Bennett and M. S. Bourzutschky, `Life' not critical?, Nature 350, 468 (1991).
 \bibitem{blok} H. J. Blok and B. Bergersen, Synchronous versus asynchronous updating in the ``game of Life'', Phys. Rev. E 59, 3876--3879 (1999). doi:10.1103/PhysRevE.59.3876
@@ -329,5 +329,6 @@ Claude and ChatGPT were used in the weekly exercises to help with explanations, 
 \bibitem{wolfram83} S. Wolfram, Statistical mechanics of cellular automata, Rev. Mod. Phys. 55, 601--644 (1983). doi:10.1103/RevModPhys.55.601
 \bibitem{wolfram84} S. Wolfram, Universality and complexity in cellular automata, Physica D 10, 1--35 (1984).
 \bibitem{hiebeler} D. Hiebeler, Spatially correlated disturbances in a locally dispersing population model, J. Theor. Biol. 232, 143--149 (2005). doi:10.1016/j.jtbi.2004.08.007
+\bibitem{michaud} D. E. Hiebeler and I. J. Michaud, Quantifying spatial and temporal variability of spatially correlated disturbances, Ecol. Modell. 240, 64--73 (2012). doi:10.1016/j.ecolmodel.2012.03.038
 \end{thebibliography}
 \end{document}
