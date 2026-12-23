@@ -161,6 +161,7 @@ $\mu=0{,}005$ için kontrol modelinde de hiç sönme görülmedi. $\mu=0{,}01$ i
 \begin{figure}[ht]
 \centering\fig{figures_tr/fig4.png}
 \caption{Filtre genişliğine göre sönme yüzdesi (3000 adım).}\label{fig:filtre}
+\par\smallskip{\small F deneyi, A deneyinden ayrı rastgele koşular kullanır.}
 \end{figure}
 
 Şekil~\ref{fig:filtre} kümelenme genişliğinin etkisini gösterir. $\mu\ge0{,}005$ için $\sigma=1$, 2 ve 4 değerlerinin hepsinde kümelenmiş ölüm bütün deneyleri söndürdü. Kontrol modeli yalnızca en geniş filtrede ($\sigma=4$) ve $\mu\ge0{,}01$ iken kümelenmiş modele yaklaştı ($\mu=0{,}01$'de 36/40). Bu durumda adımdan adıma ölen hücre sayısı çok değişiyor ve bu dalgalanma tek başına da sönmeye yol açıyor. $\sigma\le2$ ve $\mu\le0{,}005$ için böyle değil.
@@ -271,6 +272,8 @@ Kümelenmiş & 0,01 & 40 & 0 & 0 & 0 & 0\\
 Kümelenmiş & 0,02 & 40 & 0 & 0 & 0 & 0\\
 \bottomrule
 \end{tabular}
+
+\smallskip{\footnotesize Not: $\mu=0$'da 1 deney 3000 adımda tekrara girmedi. Daha uzun çalıştırınca 3213. adımdan sonra 2 adımda bir tekrar etti.}
 \end{table}
 
 \section{Sonuçları nasıl karşılaştırdım}
@@ -311,6 +314,9 @@ Orijinal deney CSV dosyalarında başlangıç ızgarasının ve ölüm sürecini
 
 \section*{Yapay zeka kullanım beyanı}
 Haftalık alıştırmalarda Claude ve ChatGPT; açıklama, kod, hata ayıklama, grafik ve sonuç yorumlama ile yazılı cevaplarda kullanıldı. Yaklaşık 11.500 ek simülasyon çalıştırıldı, veri ve şekiller hazırlandı ve ön rapor taslağı yazıldı. Bu makaledeki sonuçların önemli bölümü bu ek deneylere dayanır. Ayrıntılar depodaki \path{AI_NOTES.md} dosyasındadır.
+
+\section*{Teşekkür}
+Levent Hocama içten teşekkür ederim. Hücresel otomatlar ve Conway'in Yaşam Oyunu üzerine çalışma fikrini bana o verdi. Kontrol modeli fikri ve geri bildirimleriyle de her aşamada yanımda oldu.
 
 \begin{thebibliography}{20}
 \bibitem{bak} P. Bak, K. Chen and M. Creutz, Self-organized criticality in the `Game of Life', Nature 342, 780--782 (1989). doi:10.1038/342780a0
