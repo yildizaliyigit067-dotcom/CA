@@ -1,0 +1,98 @@
+[
+  {
+    "mu": 0.005,
+    "n": 40,
+    "clustered_events": 40,
+    "fixed_events": 2,
+    "clustered_censored": 0,
+    "fixed_censored": 38,
+    "clustered_risk_ci": [
+      0.9119026971211976,
+      1.0
+    ],
+    "fixed_risk_ci": [
+      0.006113646599350838,
+      0.16919686395941763
+    ],
+    "discordant_clustered_only": 38,
+    "discordant_fixed_only": 0,
+    "risk_difference": 0.95,
+    "risk_difference_ci": [
+      0.7081177548863442,
+      0.9957780546935454
+    ],
+    "mcnemar_p": 7.275957614183426e-12,
+    "clustered_rmst": 857.7,
+    "fixed_rmst": 2975.275,
+    "rmst_difference_fixed_minus_clustered": 2117.575,
+    "rmst_bootstrap_ci": [
+      2026.8993750000002,
+      2205.775
+    ],
+    "holm_p": 2.1827872842550278e-11
+  },
+  {
+    "mu": 0.01,
+    "n": 40,
+    "clustered_events": 40,
+    "fixed_events": 16,
+    "clustered_censored": 0,
+    "fixed_censored": 24,
+    "clustered_risk_ci": [
+      0.9119026971211976,
+      1.0
+    ],
+    "fixed_risk_ci": [
+      0.2486499865877438,
+      0.5667329478067034
+    ],
+    "discordant_clustered_only": 24,
+    "discordant_fixed_only": 0,
+    "risk_difference": 0.6,
+    "risk_difference_ci": [
+      0.3078394418815601,
+      0.7692033899745703
+    ],
+    "mcnemar_p": 1.1920928955078125e-07,
+    "clustered_rmst": 486.775,
+    "fixed_rmst": 2692.85,
+    "rmst_difference_fixed_minus_clustered": 2206.075,
+    "rmst_bootstrap_ci": [
+      2060.371875,
+      2344.2793749999996
+    ],
+    "holm_p": 2.384185791015625e-07
+  },
+  {
+    "mu": 0.02,
+    "n": 40,
+    "clustered_events": 40,
+    "fixed_events": 40,
+    "clustered_censored": 0,
+    "fixed_censored": 0,
+    "clustered_risk_ci": [
+      0.9119026971211976,
+      1.0
+    ],
+    "fixed_risk_ci": [
+      0.9119026971211976,
+      1.0
+    ],
+    "discordant_clustered_only": 0,
+    "discordant_fixed_only": 0,
+    "risk_difference": 0.0,
+    "risk_difference_ci": [
+      -0.10376324540031584,
+      0.10376324540031584
+    ],
+    "mcnemar_p": 1.0,
+    "clustered_rmst": 232.975,
+    "fixed_rmst": 1108.675,
+    "rmst_difference_fixed_minus_clustered": 875.7,
+    "rmst_bootstrap_ci": [
+      750.998125,
+      1005.4006249999999
+    ],
+    "holm_p": 1.0
+  }
+]
