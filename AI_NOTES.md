@@ -87,8 +87,12 @@ The preliminary scientific report was AI-drafted for supervisor review. Any futu
 Further technical details are documented in `VALIDATION_REPORT.md` and `CHANGELOG.md`.
 
 
-## Recent Fixes December 2026
-
-- Figure 5 was redrawn so that the legend box no longer covers the bar.
-- The run for µ = 0 that had not repeated within 3000 steps (rep 14) was extended: it has period 2 from step 3213 onward.
-- The notes for Table 4 and Figure 4 were added to the LaTeX files.
+## Final Revisions (December 2026, Claude)
+- The original code of the square area experiment was not available, so it
+  was rewritten from the description in the paper and run again
+  (analysis/square_experiment.py, results/square_runs.csv).
+  Section 7.7 and Table 3 now use the numbers from this run.
+- Figure 5 was redrawn so that the legend no longer covers a bar.
+- For µ = 0, the one run with no repeat within 3000 steps (rep 14) was run
+  longer: it has period 2 from step 3213.
+- The LaTeX files were updated: notes under Figure 4 and Table 4, and the file references of the square experiment.
