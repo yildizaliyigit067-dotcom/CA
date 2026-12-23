@@ -87,7 +87,7 @@ The preliminary scientific report was AI-drafted for supervisor review. Any futu
 Further technical details are documented in `VALIDATION_REPORT.md` and `CHANGELOG.md`.
 
 
-## Recent fixes (December 2026, Claude)
+## Recent fixes December 2026
 
 - Figure 5 was redrawn so that the legend box no longer covers the bar.
 - The run for µ = 0 that had not repeated within 3000 steps (rep 14) was extended: it has period 2 from step 3213 onward.
