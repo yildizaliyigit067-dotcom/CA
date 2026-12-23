@@ -88,11 +88,10 @@ Further technical details are documented in `VALIDATION_REPORT.md` and `CHANGELO
 
 
 ## Final Revisions (December 2026, Claude)
-- The original code of the square area experiment was not available, so it
-  was rewritten from the description in the paper and run again
-  (analysis/square_experiment.py, results/square_runs.csv).
-  Section 7.7 and Table 3 now use the numbers from this run.
-- Figure 5 was redrawn so that the legend no longer covers a bar.
-- For µ = 0, the one run with no repeat within 3000 steps (rep 14) was run
-  longer: it has period 2 from step 3213.
-- The LaTeX files were updated: notes under Figure 4 and Table 4, and the file references of the square experiment.
+The original code for the square area experiment was not available, so I wrote it again using the description in the paper and ran the experiment (analysis/square_experiment.py, results/square_runs.csv). Section 7.7 and Table 3 now use the results from this run.
+
+Figure 5 was redrawn to make sure the legend does not cover any bars.
+
+For µ = 0, the 14th run did not repeat within 3000 steps. I ran it for longer and found that it repeats every 2 steps, starting at step 3213.
+
+The LaTeX files were also updated. I added notes under Figure 4 and Table 4 and corrected the file references for the square area experiment.
